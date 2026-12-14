@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ColorController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\UserController;
@@ -30,6 +31,9 @@ Route::prefix('admin')->middleware(SetAdminSessionCookie::class)->group(function
 
         // Category Routes
         Route::resource('categories', CategoryController::class)->names('admin.categories');
+
+        // Color Routes
+        Route::resource('colors', ColorController::class)->names('admin.colors')->except(['show']);
 
         // Product Routes
         Route::resource('products', ProductController::class)->names('admin.products');

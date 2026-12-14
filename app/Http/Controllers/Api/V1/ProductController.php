@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $query = Product::active()->with('category');
+        $query = Product::active()->with('category', 'color');
 
         // Filter by category_id
         if (request()->has('category_id')) {
@@ -52,6 +52,8 @@ class ProductController extends Controller
                 'imageUrls' => $imageUrls,
                 'category_id' => $product->category_id,
                 'category' => $product->category,
+            'color_id' => $product->color_id,
+            'color' => $product->color ? ['id' => $product->color->id, 'name' => $product->color->name, 'hex_code' => $product->color->hex_code] : null,
             ];
         })->toArray();
 
@@ -73,7 +75,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        $product->load('category');
+        $product->load('category', 'color');
 
         // Hide inactive products (or products in inactive categories)
         if (!$product->is_active || ($product->category && !$product->category->is_active)) {
@@ -102,6 +104,8 @@ class ProductController extends Controller
             'imageUrls' => $imageUrls,
             'category_id' => $product->category_id,
             'category' => $product->category,
+            'color_id' => $product->color_id,
+            'color' => $product->color ? ['id' => $product->color->id, 'name' => $product->color->name, 'hex_code' => $product->color->hex_code] : null,
         ];
 
         return response()->json([

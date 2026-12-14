@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\Color;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
@@ -14,7 +15,7 @@ class ProductController extends Controller
     {
         $search = trim((string) $request->input('search', ''));
 
-        $products = Product::with('category')
+        $products = Product::with('category', 'color')
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
@@ -30,7 +31,8 @@ class ProductController extends Controller
     public function create()
     {
         $categories = Category::all();
-        return view('admin.products.create', compact('categories'));
+        $colors = Color::active()->orderBy('name')->get();
+        return view('admin.products.create', compact('categories', 'colors'));
     }
 
     public function store(Request $request)
@@ -43,6 +45,7 @@ class ProductController extends Controller
             'description' => 'nullable|max:1000',
             'price' => 'required|numeric|min:0',
             'category_id' => 'required|exists:categories,id',
+            'color_id' => 'nullable|exists:colors,id',
             'is_active' => 'required|boolean',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -67,7 +70,12 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::all();
-        return view('admin.products.edit', compact('product', 'categories'));
+        // Include the product's current color even if it was later made inactive
+        $colors = Color::where('is_active', true)
+            ->orWhere('id', $product->color_id)
+            ->orderBy('name')
+            ->get();
+        return view('admin.products.edit', compact('product', 'categories', 'colors'));
     }
 
     public function update(Request $request, Product $product)
@@ -80,6 +88,7 @@ class ProductController extends Controller
             'description' => 'nullable|max:1000',
             'price' => 'required|numeric|min:0',
             'category_id' => 'required|exists:categories,id',
+            'color_id' => 'nullable|exists:colors,id',
             'is_active' => 'required|boolean',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
