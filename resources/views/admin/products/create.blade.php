@@ -128,6 +128,27 @@
                     @enderror
                 </div>
 
+                <!-- Color -->
+                <div>
+                    <label for="color_id" class="block text-sm font-medium text-gray-700 mb-2">Color</label>
+                    <select id="color_id"
+                            name="color_id"
+                            class="w-full px-4 py-2 border {{ $errors->has('color_id') ? 'border-red-500' : 'border-gray-300' }} rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+                        <option value="">No color</option>
+                        @foreach ($colors as $color)
+                            <option value="{{ $color->id }}" {{ (string) old('color_id') === (string) $color->id ? 'selected' : '' }}>
+                                {{ $color->name }}{{ $color->is_active ? '' : ' (inactive)' }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">
+                        Manage the list on the <a href="{{ route('admin.colors.index') }}" class="text-blue-600 hover:underline" target="_blank">Colors</a> page.
+                    </p>
+                    @error('color_id')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <!-- Description -->
                 <div class="col-span-2">
                     <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>

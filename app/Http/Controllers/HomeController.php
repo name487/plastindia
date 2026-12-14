@@ -21,9 +21,9 @@ class HomeController extends Controller
 
         if ($categoryId) {
             $currentCategory = Category::active()->findOrFail($categoryId);
-            $products = $currentCategory->products()->active()->with('category')->paginate(12)->withQueryString();
+            $products = $currentCategory->products()->active()->with('category', 'color')->paginate(12)->withQueryString();
         } else {
-            $products = Product::active()->with('category')->paginate(12)->withQueryString();
+            $products = Product::active()->with('category', 'color')->paginate(12)->withQueryString();
         }
 
         // Get cart to show quantities for products already in cart
@@ -56,7 +56,7 @@ class HomeController extends Controller
         $categories = Category::active()->get();
         $currentCategory = null;
 
-        $productsQuery = Product::active()->with('category')
+        $productsQuery = Product::active()->with('category', 'color')
             ->where(function ($q) use ($query) {
                 $q->where('name', 'like', "%{$query}%")
                   ->orWhere('code', 'like', "%{$query}%")

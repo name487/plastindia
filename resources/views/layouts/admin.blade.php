@@ -59,6 +59,13 @@
                             </svg>
                             <span class="text-sm font-medium">Categories</span>
                         </a>
+                        <a href="{{ route('admin.colors.index') }}"
+                           class="flex items-center gap-3 px-4 py-2 rounded-lg {{ request()->routeIs('admin.colors.*') ? 'bg-purple-600' : 'hover:bg-gray-700' }} transition">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Colors</span>
+                        </a>
                         <a href="{{ route('admin.orders.index') }}"
                            class="flex items-center gap-3 px-4 py-2 rounded-lg {{ request()->routeIs('admin.orders.*') ? 'bg-purple-600' : 'hover:bg-gray-700' }} transition">
                             <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">

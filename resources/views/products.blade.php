@@ -178,6 +178,12 @@
                                         @if($product->size)
                                             <span class="inline-block px-2.5 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">{{ $product->size }}</span>
                                         @endif
+                                        @if($product->color)
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">
+                                                <span class="w-3 h-3 rounded-full border border-gray-300" style="background-color: {{ $product->color->hex_code ?? 'transparent' }};"></span>
+                                                {{ $product->color->name }}
+                                            </span>
+                                        @endif
                                         @if($product->qty_per_box)
                                             <span class="inline-block px-2.5 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">{{ $product->qty_per_box }} Pcs/Box</span>
                                         @endif

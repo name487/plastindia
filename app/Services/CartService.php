@@ -14,8 +14,16 @@ class CartService
      */
     public function getCart()
     {
-        if (Auth::check()) {
-            return Auth::user()->cart ?? Cart::create(['user_id' => Auth::id()]);
+        // Always use the customer (web) guard: on admin pages the default guard
+        // is "admin", and an Admin must never be treated as a customer.
+        $web = Auth::guard('web');
+        if ($web->check()) {
+            $user = $web->user();
+            if (!$user->cart) {
+                // Remember the new cart so later calls in this request reuse it
+                $user->setRelation('cart', Cart::create(['user_id' => $user->id]));
+            }
+            return $user->cart;
         }
 
         $sessionId = session('cart_session_id');

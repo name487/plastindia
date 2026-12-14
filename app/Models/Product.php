@@ -14,6 +14,7 @@ class Product extends Model
         'description',
         'price',
         'category_id',
+        'color_id',
         'images',
         'is_active',
     ];
@@ -26,6 +27,11 @@ class Product extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function color()
+    {
+        return $this->belongsTo(Color::class);
     }
 
     public function scopeActive($query)
