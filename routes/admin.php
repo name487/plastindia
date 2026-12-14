@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Middleware\SetAdminSessionCookie;
+
+Route::prefix('admin')->middleware(SetAdminSessionCookie::class)->group(function () {
+    // Auth Routes (No middleware)
+    Route::middleware('guest:admin')->group(function () {
+        Route::get('/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
+        Route::post('/login', [AuthController::class, 'login'])->name('admin.login.post');
+    });
+
+    // Protected Routes
+    Route::middleware('auth:admin')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+        Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
+
+        // Category Routes
+        Route::resource('categories', CategoryController::class)->names('admin.categories');
+
+        // Product Routes
+        Route::resource('products', ProductController::class)->names('admin.products');
+
+        // Order Routes
+        Route::get('/orders/fetch-customers', [OrderController::class, 'fetchCustomers'])->name('admin.orders.fetch-customers');
+        Route::resource('orders', OrderController::class)->names('admin.orders')->only(['index', 'show', 'edit', 'update']);
+
+        // User Routes
+        Route::resource('users', UserController::class)->names('admin.users')->only(['index', 'show', 'edit', 'update']);
+    });
+});

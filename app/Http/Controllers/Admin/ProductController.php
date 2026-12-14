@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Product;
+use App\Models\Category;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::with('category')->paginate(10);
+        return view('admin.products.index', compact('products'));
+    }
+
+    public function create()
+    {
+        $categories = Category::all();
+        return view('admin.products.create', compact('categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|max:255',
+            'code' => 'nullable|max:100',
+            'qty_per_box' => 'nullable|integer|min:1',
+            'size' => 'nullable|max:100',
+            'description' => 'nullable|max:1000',
+            'price' => 'required|numeric|min:0',
+            'category_id' => 'required|exists:categories,id',
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        // Handle image uploads
+        $images = [];
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('products', 'public');
+                $images[] = $path;
+            }
+        }
+
+        $validated['images'] = $images;
+
+        Product::create($validated);
+
+        return redirect()->route('admin.products.index')
+                        ->with('success', 'Product created successfully.');
+    }
+
+    public function edit(Product $product)
+    {
+        $categories = Category::all();
+        return view('admin.products.edit', compact('product', 'categories'));
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $validated = $request->validate([
+            'name' => 'required|max:255',
+            'code' => 'nullable|max:100',
+            'qty_per_box' => 'nullable|integer|min:1',
+            'size' => 'nullable|max:100',
+            'description' => 'nullable|max:1000',
+            'price' => 'required|numeric|min:0',
+            'category_id' => 'required|exists:categories,id',
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        // Handle image uploads
+        $images = $product->images ?? [];
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('products', 'public');
+                $images[] = $path;
+            }
+        }
+
+        // Remove deleted images
+        if ($request->has('remove_images')) {
+            foreach ($request->remove_images as $removeImage) {
+                if (in_array($removeImage, $images)) {
+                    Storage::disk('public')->delete($removeImage);
+                    $images = array_filter($images, fn($img) => $img !== $removeImage);
+                }
+            }
+        }
+
+        $validated['images'] = array_values($images);
+
+        $product->update($validated);
+
+        return redirect()->route('admin.products.index')
+                        ->with('success', 'Product updated successfully.');
+    }
+
+    public function destroy(Product $product)
+    {
+        // Delete all images
+        if ($product->images) {
+            foreach ($product->images as $image) {
+                Storage::disk('public')->delete($image);
+            }
+        }
+
+        $product->delete();
+
+        return redirect()->route('admin.products.index')
+                        ->with('success', 'Product deleted successfully.');
+    }
+}
