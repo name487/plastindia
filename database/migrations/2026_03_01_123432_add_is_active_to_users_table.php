@@ -11,6 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Two migrations add this column; skip if it already exists
+        if (Schema::hasColumn('users', 'is_active')) {
+            return;
+        }
+
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('is_active')->default(1)->after('email');
         });
@@ -21,8 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('is_active');
-        });
+        // Column belongs to 2025_03_20_000001_add_is_active_to_users_table; nothing to undo here
     }
 };
