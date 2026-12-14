@@ -119,13 +119,10 @@ class CartService
     {
         $cart = $this->getCart();
         $subtotal = $cart->getTotal();
-        $shipping = $subtotal > 500 ? 0 : 50;
-        $total = $subtotal + $shipping;
 
         return [
             'subtotal' => $subtotal,
-            'shipping' => $shipping,
-            'total' => $total,
+            'total' => $subtotal,
             'itemCount' => $cart->getItemCount(),
         ];
     }

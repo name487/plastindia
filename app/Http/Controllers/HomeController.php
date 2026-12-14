@@ -16,14 +16,14 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         $categoryId = $request->query('category');
-        $categories = Category::all();
+        $categories = Category::active()->get();
         $currentCategory = null;
 
         if ($categoryId) {
-            $currentCategory = Category::findOrFail($categoryId);
-            $products = $currentCategory->products()->with('category')->paginate(12);
+            $currentCategory = Category::active()->findOrFail($categoryId);
+            $products = $currentCategory->products()->active()->with('category')->paginate(12)->withQueryString();
         } else {
-            $products = Product::with('category')->paginate(12);
+            $products = Product::active()->with('category')->paginate(12)->withQueryString();
         }
 
         // Get cart to show quantities for products already in cart
@@ -53,10 +53,10 @@ class HomeController extends Controller
     {
         $query = $request->input('q');
         $categoryId = $request->input('category');
-        $categories = Category::all();
+        $categories = Category::active()->get();
         $currentCategory = null;
 
-        $productsQuery = Product::with('category')
+        $productsQuery = Product::active()->with('category')
             ->where(function ($q) use ($query) {
                 $q->where('name', 'like', "%{$query}%")
                   ->orWhere('code', 'like', "%{$query}%")
@@ -66,11 +66,11 @@ class HomeController extends Controller
 
         // Filter by category if provided
         if ($categoryId) {
-            $currentCategory = Category::findOrFail($categoryId);
+            $currentCategory = Category::active()->findOrFail($categoryId);
             $productsQuery->where('category_id', $categoryId);
         }
 
-        $products = $productsQuery->paginate(12);
+        $products = $productsQuery->paginate(12)->withQueryString();
 
         // Get cart to show quantities for products already in cart
         $cart = $this->cartService->getCart();

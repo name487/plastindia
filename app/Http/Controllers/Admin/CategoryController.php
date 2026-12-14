@@ -24,6 +24,7 @@ class CategoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|unique:categories|max:255',
             'description' => 'nullable|max:1000',
+            'is_active' => 'required|boolean',
         ]);
 
         Category::create($validated);
@@ -42,6 +43,7 @@ class CategoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|unique:categories,name,' . $category->id . '|max:255',
             'description' => 'nullable|max:1000',
+            'is_active' => 'required|boolean',
         ]);
 
         $category->update($validated);

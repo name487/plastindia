@@ -1,11 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'My Orders')
-<style>
-    .bg-gray-50.rounded-lg.overflow-x-auto {
-    overflow-y: auto;
-}
-    </style>
+
 @section('content')
     <div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-5xl mx-auto">
@@ -47,7 +43,7 @@
                                         </td>
                                         <td class="px-6 py-4 text-center">
                                             <span class="inline-block px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-bold">
-                                                {{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->quantity) }}
+                                                {{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty()) }}
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 text-center">
@@ -108,7 +104,7 @@
                                 <!-- Items -->
                                 <div class="mb-4 pb-4 border-b border-gray-200">
                                     <p class="text-sm text-gray-700"><span class="font-semibold">Items:</span> {{ $order->items->count() }} product(s)</p>
-                                    <p class="text-sm text-gray-700 mt-1"><span class="font-semibold">Total Qty:</span> {{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->quantity) }}</p>
+                                    <p class="text-sm text-gray-700 mt-1"><span class="font-semibold">Total Qty:</span> {{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty()) }}</p>
                                 </div>
 
                                 <!-- Actions -->

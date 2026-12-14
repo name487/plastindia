@@ -31,6 +31,7 @@
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Category</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Price</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Images</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Status</th>
                         <th class="px-6 py-3 text-center text-sm font-medium text-gray-700">Actions</th>
                     </tr>
                 </thead>
@@ -51,6 +52,13 @@
                                     <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded">{{ count($product->images) }} images</span>
                                 @else
                                     <span class="text-gray-400">No images</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-3 text-sm">
+                                @if ($product->is_active)
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded font-medium">Active</span>
+                                @else
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded font-medium">Inactive</span>
                                 @endif
                             </td>
                             <td class="px-6 py-3 text-center">

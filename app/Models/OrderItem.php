@@ -12,8 +12,25 @@ class OrderItem extends Model
         'product_name',
         'unit_price',
         'quantity',
+        'delivered_quantity',
         'subtotal',
     ];
+
+    /**
+     * Boxes actually delivered. NULL delivered_quantity = delivered in full.
+     */
+    public function deliveredQty(): int
+    {
+        return $this->delivered_quantity ?? (int) $this->quantity;
+    }
+
+    /**
+     * Boxes short-supplied on this order (moved to a backorder).
+     */
+    public function pendingQty(): int
+    {
+        return max(0, (int) $this->quantity - $this->deliveredQty());
+    }
 
     protected $casts = [
         'unit_price' => 'decimal:2',

@@ -1,0 +1,1 @@
+<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold {{ $order->isPaid() ? 'bg-green-600 text-white' : 'bg-red-100 text-red-700' }}">{{ $order->isPaid() ? 'PAID' : 'UNPAID' }}</span>

@@ -11,12 +11,12 @@
                 <p class="text-gray-500 text-sm mt-2">Join us to start ordering premium products</p>
             </div>
 
-            <form action="{{ route('register.post') }}" method="POST" class="grid grid-cols-2 gap-6">
+            <form id="registerForm" action="{{ route('register.post') }}" method="POST" class="grid grid-cols-2 gap-6">
                 @csrf
 
                 <!-- Name Field -->
                 <div class="col-span-1">
-                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
                     <input type="text"
                            id="name"
                            name="name"
@@ -30,7 +30,7 @@
 
                 <!-- Email Field -->
                 <div class="col-span-1">
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
                     <input type="email"
                            id="email"
                            name="email"
@@ -44,7 +44,7 @@
 
                 <!-- Mobile Number Field -->
                 <div class="col-span-1">
-                    <label for="mobile_number" class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                    <label for="mobile_number" class="block text-sm font-medium text-gray-700 mb-2">Mobile Number <span class="text-red-500">*</span></label>
                     <input type="tel"
                            id="mobile_number"
                            name="mobile_number"
@@ -73,7 +73,7 @@
 
                 <!-- Password Field -->
                 <div class="col-span-1">
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password <span class="text-red-500">*</span></label>
                     <input type="password"
                            id="password"
                            name="password"
@@ -86,7 +86,7 @@
 
                 <!-- Password Confirmation Field -->
                 <div class="col-span-1">
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password <span class="text-red-500">*</span></label>
                     <input type="password"
                            id="password_confirmation"
                            name="password_confirmation"
@@ -134,9 +134,28 @@
                     @enderror
                 </div>
 
+                <!-- Captcha Field -->
+                <div class="col-span-2">
+                    <label for="captcha" class="block text-sm font-medium text-gray-700 mb-2">
+                        Security Check <span class="text-red-500">*</span> &mdash; What is {{ $captchaA }} + {{ $captchaB }}?
+                    </label>
+                    <input type="number"
+                           id="captcha"
+                           name="captcha"
+                           inputmode="numeric"
+                           autocomplete="off"
+                           class="w-full px-4 py-2 border {{ $errors->has('captcha') ? 'border-red-500' : 'border-gray-300' }} rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                           placeholder="Enter the answer to the sum above"
+                           required>
+                    @error('captcha')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <!-- Submit Button -->
                 <button type="submit"
-                        class="col-span-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg">
+                        id="registerSubmitBtn"
+                        class="col-span-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg disabled:opacity-60 disabled:cursor-not-allowed">
                     Create Account
                 </button>
             </form>
@@ -148,4 +167,14 @@
             </p>
         </div>
     </div>
+
+    <script>
+        // Prevent double submission: disable the button once the form is
+        // actually submitted (fires only after HTML5 validation passes).
+        document.getElementById('registerForm').addEventListener('submit', function () {
+            var btn = document.getElementById('registerSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Creating Account...';
+        });
+    </script>
 @endsection

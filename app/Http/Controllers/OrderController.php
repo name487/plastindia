@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Services\CartService;
 use App\Services\OrderService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -109,6 +110,31 @@ class OrderController extends Controller
         $order->load('items.product');
 
         return view('orders.show', ['order' => $order]);
+    }
+
+    /**
+     * Download order invoice as PDF
+     */
+    public function invoice(Order $order)
+    {
+        // Verify the order belongs to the logged-in user
+        if ($order->user_id !== Auth::id()) {
+            abort(403, 'Unauthorized');
+        }
+
+        // Prices aren't finalised while the order is pending, so the proforma
+        // isn't available to the customer yet.
+        if ($order->status === 'pending') {
+            return redirect()
+                ->route('orders.show', $order)
+                ->with('info', 'The proforma invoice will be available once your order is confirmed.');
+        }
+
+        $order->load('items.product', 'user');
+
+        $pdf = Pdf::loadView('orders.invoice', ['order' => $order]);
+
+        return $pdf->download('Proforma-Invoice-' . $order->order_number . '.pdf');
     }
 
     /**

@@ -112,6 +112,22 @@
                     @enderror
                 </div>
 
+                <!-- Status -->
+                <div>
+                    <label for="is_active" class="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+                    <select id="is_active"
+                            name="is_active"
+                            class="w-full px-4 py-2 border {{ $errors->has('is_active') ? 'border-red-500' : 'border-gray-300' }} rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            required>
+                        <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>Active</option>
+                        <option value="0" {{ old('is_active') === '0' ? 'selected' : '' }}>Inactive</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Inactive products are hidden from the website.</p>
+                    @error('is_active')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <!-- Description -->
                 <div class="col-span-2">
                     <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>

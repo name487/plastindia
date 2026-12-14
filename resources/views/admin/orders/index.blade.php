@@ -11,7 +11,7 @@
     <!-- Filters -->
     <div class="bg-white rounded-lg shadow p-6 mb-6">
         <form action="{{ route('admin.orders.index') }}" method="GET" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                 <!-- Status Filter -->
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Status</label>
@@ -22,6 +22,16 @@
                         <option value="shipped" {{ $filters['status'] === 'shipped' ? 'selected' : '' }}>Shipped</option>
                         <option value="delivered" {{ $filters['status'] === 'delivered' ? 'selected' : '' }}>Delivered</option>
                         <option value="cancelled" {{ $filters['status'] === 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                    </select>
+                </div>
+
+                <!-- Payment Filter -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Payment</label>
+                    <select name="payment_status" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all" {{ $filters['payment_status'] === 'all' ? 'selected' : '' }}>All</option>
+                        <option value="paid" {{ $filters['payment_status'] === 'paid' ? 'selected' : '' }}>Paid</option>
+                        <option value="unpaid" {{ $filters['payment_status'] === 'unpaid' ? 'selected' : '' }}>Unpaid</option>
                     </select>
                 </div>
 
@@ -78,12 +88,23 @@
                 <tbody>
                     @foreach($orders as $order)
                         <tr class="border-b hover:bg-gray-50">
-                            <td class="px-6 py-3 font-semibold text-gray-900">{{ $order->order_number }}</td>
+                            <td class="px-6 py-3 font-semibold text-gray-900">
+                                {{ $order->order_number }}
+                                @include('orders._payment_badge')
+                                @if($order->isPaidBackorder())
+                                    <span class="block text-[11px] font-normal text-gray-500">Backorder</span>
+                                @elseif($order->notes)
+                                    <span class="block text-[11px] font-normal text-amber-600">Short supply</span>
+                                @endif
+                            </td>
                             <td class="px-6 py-3 text-gray-700">
                                 <span class="block">{{ $order->user?->name }}</span>
                                 <span class="text-sm text-gray-500">{{ $order->user?->email }}</span>
                             </td>
-                            <td class="px-6 py-3 font-semibold text-gray-900">₹{{ number_format($order->total_amount, 2) }}</td>
+                            <td class="px-6 py-3 font-semibold text-gray-900">
+                                ₹{{ number_format($order->grandTotal(), 2) }}
+                                <span class="block text-[11px] font-normal text-gray-400">incl. 18% GST</span>
+                            </td>
                             <td class="px-6 py-3">
                                 <span class="inline-block px-3 py-1 text-sm font-bold rounded-lg
                                     @if($order->status === 'pending') bg-yellow-100 text-yellow-900
@@ -96,9 +117,15 @@
                                 </span>
                             </td>
                             <td class="px-6 py-3 text-gray-700">{{ $order->created_at->format('d M Y') }}</td>
-                            <td class="px-6 py-3 text-center">
+                            <td class="px-6 py-3 text-center whitespace-nowrap">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="text-blue-600 hover:text-blue-800 font-semibold text-sm mr-3">View</a>
-                                <a href="{{ route('admin.orders.edit', $order) }}" class="text-green-600 hover:text-green-800 font-semibold text-sm">Edit</a>
+                                <a href="{{ route('admin.orders.edit', $order) }}" class="text-green-600 hover:text-green-800 font-semibold text-sm mr-3">Edit</a>
+                                <form action="{{ route('admin.orders.destroy', $order) }}" method="POST" class="inline"
+                                      onsubmit="return confirm('Delete order {{ $order->order_number }}?\n\nThis will permanently remove the order and all its items. This action cannot be undone.');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-600 hover:text-red-800 font-semibold text-sm">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

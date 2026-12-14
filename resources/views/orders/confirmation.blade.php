@@ -1,11 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Order Confirmed')
-<style>
-    .bg-gray-50.rounded-lg {
-    overflow-y: auto;
-} 
-    </style>
+
 @section('content')
     <div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
         <div class="mx-auto w-full bg-white rounded-lg shadow-lg p-8 md:p-12" style="max-width: 83rem;">

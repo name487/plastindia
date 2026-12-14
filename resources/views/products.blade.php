@@ -179,7 +179,7 @@
                                             <span class="inline-block px-2.5 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">{{ $product->size }}</span>
                                         @endif
                                         @if($product->qty_per_box)
-                                            <span class="inline-block px-2.5 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">{{ $product->qty_per_box }} / box</span>
+                                            <span class="inline-block px-2.5 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">{{ $product->qty_per_box }} Pcs/Box</span>
                                         @endif
                                     </div>
 
@@ -194,7 +194,7 @@
                                             @php
                                                 $qtyInCart = $cartItems->get($product->id)?->quantity ?? 1;
                                             @endphp
-                                            <input type="number" name="quantity" value="{{ $qtyInCart }}" min="1" max="999" class="flex-1 px-3 py-2 border border-gray-300 rounded text-center text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none hover:border-gray-400 transition">
+                                            <input type="number" name="quantity" value="{{ $qtyInCart }}" min="1" max="999" autocomplete="off" class="flex-1 px-3 py-2 border border-gray-300 rounded text-center text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none hover:border-gray-400 transition">
                                             <button type="submit" class="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-semibold shadow-md transition hover:shadow-lg active:scale-95 addToCartBtn">
                                                 Add
                                             </button>
@@ -223,15 +223,18 @@
     </div>
 
     <script>
-        // Load saved quantities on page load
+        // Clean up old saved quantities from previous versions
         document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.addToCartForm').forEach(form => {
-                const productId = form.dataset.productId;
-                const savedQty = localStorage.getItem('product_qty_' + productId);
-                if (savedQty) {
-                    form.querySelector('input[name="quantity"]').value = savedQty;
-                }
-            });
+            Object.keys(localStorage)
+                .filter(key => key.startsWith('product_qty_'))
+                .forEach(key => localStorage.removeItem(key));
+        });
+
+        // Reload when restored from back/forward cache so quantities reflect the current cart
+        window.addEventListener('pageshow', function(e) {
+            if (e.persisted) {
+                window.location.reload();
+            }
         });
 
         // Handle AJAX add to cart
@@ -243,9 +246,6 @@
                 const productId = form.dataset.productId;
                 const productName = form.dataset.productName;
                 const quantity = form.querySelector('input[name="quantity"]').value;
-
-                // Save quantity to localStorage
-                localStorage.setItem('product_qty_' + productId, quantity);
                 const button = form.querySelector('.addToCartBtn');
                 const originalText = button.textContent;
 

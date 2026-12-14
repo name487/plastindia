@@ -67,7 +67,7 @@ class OrderController extends Controller
                 'cod'
             );
 
-            $order->load('items');
+            $order->load('items.product');
 
             return response()->json([
                 'success' => true,
@@ -80,10 +80,14 @@ class OrderController extends Controller
                     'delivery_address' => $order->shipping_address,
                     'notes' => '',
                     'total' => (float) $order->total_amount,
+                    'total_qty' => (int) $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty()),
                     'items' => $order->items->map(function ($item) {
+                        $perBox = $item->product->qty_per_box ?? 1;
                         return [
                             'product_name' => $item->product_name,
                             'qty' => (int) $item->quantity,
+                            'qty_per_box' => $item->product->qty_per_box,
+                            'total_qty' => (int) ($perBox * $item->deliveredQty()),
                             'price' => (float) $item->unit_price,
                         ];
                     })->toArray(),
@@ -109,10 +113,11 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $orders = Auth::user()->orders()->with('items')->latest()->paginate(10);
+        $orders = Auth::user()->orders()->with('items.product')->latest()->paginate(10);
 
         $formattedOrders = collect($orders->items())->map(function ($order) {
-            $totalQty = $order->items->sum('quantity');
+            // Total pieces: qty_per_box × boxes, same as website orders list
+            $totalQty = $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty());
             return [
                 'id' => $order->id,
                 'order_number' => $order->order_number,
@@ -120,6 +125,8 @@ class OrderController extends Controller
                 'created_at' => $order->created_at,
                 'items_count' => $order->items->count(),
                 'total' => (int) $totalQty,
+                'payment_status' => $order->payment_status ?? 'unpaid',
+                'is_paid' => $order->isPaid(),
             ];
         })->toArray();
 
@@ -149,8 +156,13 @@ class OrderController extends Controller
             ], 403);
         }
 
-        $order->load('items');
-        $totalQty = $order->items->sum('quantity');
+        $order->load('items.product');
+        // Total pieces: qty_per_box × boxes, same as website order details
+        $totalQty = $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty());
+
+        // Pricing becomes payable by (and shown to) the customer only once the
+        // order is confirmed (or beyond). See Order::GST_STATUSES.
+        $priceVisible = $order->gstBillable();
 
         return response()->json([
             'success' => true,
@@ -161,12 +173,30 @@ class OrderController extends Controller
                 'status' => $order->status,
                 'created_at' => $order->created_at,
                 'delivery_address' => $order->shipping_address,
-                'notes' => '',
+                'notes' => $order->notes ?? '',
+                // Paid / unpaid, as recorded by the admin.
+                'payment_status' => $order->payment_status ?? 'unpaid',
+                'is_paid' => $order->isPaid(),
                 'total' => (int) $totalQty,
+                // Pricing — only meaningful once the admin has confirmed and priced
+                // the order. `price_visible` tells the client whether to show it.
+                'price_visible' => $priceVisible,
+                'subtotal' => (float) $order->subtotal,
+                'gst_rate' => Order::GST_RATE,
+                'gst_amount' => $order->gstAmount(),
+                'grand_total' => $order->customerTotal(),
                 'items' => $order->items->map(function ($item) {
+                    $perBox = $item->product->qty_per_box ?? 1;
                     return [
                         'product_name' => $item->product_name,
                         'qty' => (int) $item->quantity,
+                        // Boxes actually delivered (equals qty when delivered in full)
+                        'delivered_qty' => $item->deliveredQty(),
+                        'qty_per_box' => $item->product->qty_per_box,
+                        'total_qty' => (int) ($perBox * $item->deliveredQty()),
+                        // Per-piece price and line total (line = price × total pieces)
+                        'price' => (float) $item->unit_price,
+                        'subtotal' => (float) $item->subtotal,
                     ];
                 })->toArray(),
                 // External document links

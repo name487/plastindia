@@ -21,7 +21,52 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
 
- 
+//  here the dynamic code is start
+// Clear application cache:
+Route::get('/clear-cache', function() {
+    Artisan::call('cache:clear');
+    return 'Application cache has been cleared';
+});
+
+//Clear route cache:
+Route::get('/route-cache', function() {
+	Artisan::call('route:cache');
+    return 'Routes cache has been cleared';
+});
+
+//Clear config cache:
+Route::get('/config-cache', function() {
+ 	Artisan::call('config:cache');
+ 	return 'Config cache has been cleared';
+});
+
+// Clear view cache:
+Route::get('/view-clear', function() {
+    Artisan::call('view:clear');
+    return 'View cache has been cleared';
+});
+
+Route::get('/route-clear', function () {
+    Artisan::call('route:clear');
+    return 'Route cache cleared successfully';
+});
+Route::get('/cache-clear', function () {
+    Artisan::call('cache:clear');
+    return 'Application cache cleared successfully';
+});
+Route::get('/clear-all', function () {
+    Artisan::call('route:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('config:clear');
+    Artisan::call('view:clear');
+
+    return 'All caches cleared successfully';
+});
+
+Route::get('/storage-link', function () {
+    Artisan::call('storage:link');
+    return 'Storage link has been created successfully!';
+});
 
 // Auth routes
 Route::middleware('guest')->group(function () {
@@ -58,6 +103,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders/confirmation/{order}', [OrderController::class, 'confirmation'])->name('orders.confirmation');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 
     // Profile routes
@@ -70,40 +116,3 @@ Route::middleware('auth')->group(function () {
 
 // Include admin routes
 require __DIR__ . '/admin.php';
-// Clear application cache:
-Route::get('/clear-cache', function() {
-    Artisan::call('cache:clear');
-    return 'Application cache has been cleared';
-});
-
-//Clear route cache:
-Route::get('/route-cache', function() {
-    Artisan::call('route:cache');
-    return 'Routes cache has been cleared';
-});
-
-//Clear config cache:
-Route::get('/config-cache', function() {
-    Artisan::call('config:cache');
-    return 'Config cache has been cleared';
-});
-
-// Clear view cache:
-Route::get('/view-clear', function() {
-    Artisan::call('view:clear');
-    return 'View cache has been cleared';
-});
-
-Route::get('/storage-link', function () {
-    Artisan::call('storage:link');
-    return 'Storage link has been created successfully!';
-});
-
-Route::get('/clear-all', function () {
-    Artisan::call('route:clear');
-    Artisan::call('cache:clear');
-    Artisan::call('config:clear');
-    Artisan::call('view:clear');
-
-    return 'All caches cleared successfully';
-});

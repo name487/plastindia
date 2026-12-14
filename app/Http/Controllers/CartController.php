@@ -33,6 +33,11 @@ class CartController extends Controller
     public function add(Request $request, Product $product)
     {
         try {
+            // Block inactive products (or products in inactive categories)
+            if (!$product->is_active || ($product->category && !$product->category->is_active)) {
+                throw new \Exception('This product is currently unavailable.');
+            }
+
             $quantity = (int) $request->input('quantity', 1);
             $quantity = max(1, $quantity);
 

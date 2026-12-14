@@ -10,13 +10,6 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\SetAdminSessionCookie;
 
 Route::prefix('admin')->middleware(SetAdminSessionCookie::class)->group(function () {
-    // /admin -> dashboard when logged in as admin, otherwise the admin login page
-    Route::get('/', function () {
-        return auth('admin')->check()
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('admin.login');
-    })->name('admin.home');
-
     // Auth Routes (No middleware)
     Route::middleware('guest:admin')->group(function () {
         Route::get('/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
@@ -36,7 +29,8 @@ Route::prefix('admin')->middleware(SetAdminSessionCookie::class)->group(function
 
         // Order Routes
         Route::get('/orders/fetch-customers', [OrderController::class, 'fetchCustomers'])->name('admin.orders.fetch-customers');
-        Route::resource('orders', OrderController::class)->names('admin.orders')->only(['index', 'show', 'edit', 'update']);
+        Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('admin.orders.invoice');
+        Route::resource('orders', OrderController::class)->names('admin.orders')->only(['index', 'show', 'edit', 'update', 'destroy']);
 
         // User Routes
         Route::resource('users', UserController::class)->names('admin.users')->only(['index', 'show', 'edit', 'update']);

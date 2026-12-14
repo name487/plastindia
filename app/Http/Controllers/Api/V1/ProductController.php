@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $query = Product::with('category');
+        $query = Product::active()->with('category');
 
         // Filter by category_id
         if (request()->has('category_id')) {
@@ -44,6 +44,7 @@ class ProductController extends Controller
                 'description' => $product->description,
                 'code' => $product->code,
                 'size' => $product->size,
+                'qty_per_box' => $product->qty_per_box,
                 'price' => $product->price,
                 'stock' => $product->stock,
                 'rating' => $product->rating ?? 0,
@@ -74,6 +75,14 @@ class ProductController extends Controller
     {
         $product->load('category');
 
+        // Hide inactive products (or products in inactive categories)
+        if (!$product->is_active || ($product->category && !$product->category->is_active)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product not found',
+            ], 404);
+        }
+
         // Build full image URLs
         $images = is_array($product->images) ? $product->images : json_decode($product->images ?? '[]', true);
         $imageUrls = collect($images)->map(fn($img) => url('storage/' . $img))->toArray();
@@ -85,6 +94,7 @@ class ProductController extends Controller
             'description' => $product->description,
             'code' => $product->code,
             'size' => $product->size,
+            'qty_per_box' => $product->qty_per_box,
             'price' => $product->price,
             'stock' => $product->stock,
             'rating' => $product->rating ?? 0,

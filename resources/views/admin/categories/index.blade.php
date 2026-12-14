@@ -28,6 +28,7 @@
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">ID</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Name</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Description</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Status</th>
                         <th class="px-6 py-3 text-center text-sm font-medium text-gray-700">Actions</th>
                     </tr>
                 </thead>
@@ -38,6 +39,13 @@
                             <td class="px-6 py-3 text-sm text-gray-900 font-medium">{{ $category->name }}</td>
                             <td class="px-6 py-3 text-sm text-gray-600">
                                 {{ $category->description ? Str::limit($category->description, 50) : '-' }}
+                            </td>
+                            <td class="px-6 py-3 text-sm">
+                                @if ($category->is_active)
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded font-medium">Active</span>
+                                @else
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded font-medium">Inactive</span>
+                                @endif
                             </td>
                             <td class="px-6 py-3 text-center">
                                 <div class="flex justify-center gap-2">

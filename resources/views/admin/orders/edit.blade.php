@@ -11,6 +11,12 @@
             <p class="text-gray-600 mt-1">Order <strong>{{ $order->order_number }}</strong> · Placed {{ $order->created_at->format('d M Y \a\t h:i A') }}</p>
         </div>
         <div class="flex gap-2">
+            <a href="{{ route('admin.orders.invoice', $order) }}" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow-sm transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                Download Proforma Invoice
+            </a>
             <a href="{{ route('admin.orders.show', $order) }}" class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-semibold rounded-lg transition">
                 ← Back to Details
             </a>
@@ -38,12 +44,17 @@
                                     <th class="px-3 py-3 text-center font-semibold">Per Box Qty</th>
                                     <th class="px-3 py-3 text-center font-semibold">Unit Price</th>
                                     <th class="px-3 py-3 text-center font-semibold">Quantity</th>
+                                    <th class="px-3 py-3 text-center font-semibold">Delivered</th>
                                     <th class="px-3 py-3 text-center font-semibold">Total Qty</th>
-                                    <th class="px-3 py-3 text-right font-semibold">Subtotal</th>
+                                    <th class="px-3 py-3 text-right font-semibold">Net Amt</th>
+                                    <th class="px-3 py-3 text-right font-semibold">GST (18%)</th>
+                                    <th class="px-3 py-3 text-right font-semibold">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                @php $gstRate = $order->gstRate(); @endphp
                                 @foreach($order->items as $item)
+                                    @php $lineGst = round($item->subtotal * $gstRate, 2); @endphp
                                     <tr class="border-b border-gray-100 hover:bg-gray-50 item-row" data-per-box="{{ $item->product->qty_per_box ?? 1 }}">
                                         <td class="px-3 py-3 text-gray-900 font-semibold">{{ $item->product_name }}</td>
                                         <td class="px-3 py-3 text-center">
@@ -65,10 +76,22 @@
                                                    class="qty-input w-20 px-2 py-1.5 border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500">
                                             <p class="text-[10px] text-gray-400 mt-0.5">boxes</p>
                                         </td>
-                                        <td class="px-3 py-3 text-center font-semibold text-gray-900">
-                                            <span class="total-qty">{{ ($item->product->qty_per_box ?? 1) * $item->quantity }}</span>
+                                        <td class="px-3 py-3 text-center">
+                                            <input type="number" name="delivered_quantity[]" min="0" max="10000" value="{{ $item->delivered_quantity }}"
+                                                   placeholder="Full" oninput="recalcGrandTotals()"
+                                                   class="delivered-input w-20 px-2 py-1.5 border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            @if($item->pendingQty() > 0)
+                                                <p class="text-[10px] text-amber-600 mt-0.5">{{ $item->pendingQty() }} moved</p>
+                                            @else
+                                                <p class="text-[10px] text-gray-400 mt-0.5">empty = full</p>
+                                            @endif
                                         </td>
-                                        <td class="px-3 py-3 text-right text-gray-900 font-bold whitespace-nowrap">₹<span class="line-subtotal">{{ number_format($item->subtotal, 2) }}</span></td>
+                                        <td class="px-3 py-3 text-center font-semibold text-gray-900">
+                                            <span class="total-qty">{{ ($item->product->qty_per_box ?? 1) * $item->deliveredQty() }}</span>
+                                        </td>
+                                        <td class="px-3 py-3 text-right text-gray-900 whitespace-nowrap">₹<span class="line-subtotal">{{ number_format($item->subtotal, 2) }}</span></td>
+                                        <td class="px-3 py-3 text-right text-gray-700 whitespace-nowrap">₹<span class="line-gst">{{ number_format($lineGst, 2) }}</span></td>
+                                        <td class="px-3 py-3 text-right text-gray-900 font-bold whitespace-nowrap">₹<span class="line-total">{{ number_format($item->subtotal + $lineGst, 2) }}</span></td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -76,13 +99,18 @@
                                 <tr class="bg-gray-50 border-t-2 border-gray-300 font-bold text-gray-900">
                                     <td class="px-3 py-3" colspan="3">Total</td>
                                     <td class="px-3 py-3 text-center" id="grandTotalItems">{{ $order->items->sum('quantity') }}</td>
-                                    <td class="px-3 py-3 text-center"><span id="grandTotalQty">{{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->quantity) }}</span></td>
+                                    <td class="px-3 py-3 text-center">{{ $order->items->sum(fn($item) => $item->deliveredQty()) }}</td>
+                                    <td class="px-3 py-3 text-center"><span id="grandTotalQty">{{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty()) }}</span></td>
                                     <td class="px-3 py-3 text-right whitespace-nowrap">₹<span id="grandSubtotal">{{ number_format($order->subtotal, 2) }}</span></td>
+                                    <td class="px-3 py-3 text-right whitespace-nowrap">₹<span id="grandGst">{{ number_format($order->gstAmount(), 2) }}</span></td>
+                                    <td class="px-3 py-3 text-right whitespace-nowrap text-green-700">₹<span id="grandLineTotal">{{ number_format($order->subtotal + $order->gstAmount(), 2) }}</span></td>
                                 </tr>
                             </tfoot>
                         </table>
                     </div>
                     <p class="text-gray-500 text-xs mt-4">Total Qty and Subtotal (Price × Per Box × Quantity) update live as you type. Values are saved on <span class="font-semibold">Save Changes</span>.</p>
+                    <p class="text-gray-500 text-xs mt-1"><span class="font-semibold">Delivered</span>: leave empty if delivered in full. If less, this order is billed on the delivered quantity and the remaining boxes go to a new order marked PAID.</p>
+                    @include('orders._notes')
                 </div>
             </div>
 
@@ -117,6 +145,16 @@
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                    <div class="mt-4">
+                        <label for="payment_status" class="block text-sm font-semibold text-gray-700 mb-2">Payment Status:</label>
+                        <select name="payment_status" id="payment_status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="unpaid" {{ $order->payment_status === 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                            <option value="paid" {{ $order->payment_status === 'paid' ? 'selected' : '' }}>Paid</option>
+                        </select>
+                        @error('payment_status')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
 
                 <!-- Summary -->
@@ -129,20 +167,23 @@
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600">Total Qty (pieces)</span>
-                            <span class="font-semibold text-gray-900" id="sumQty">{{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->quantity) }}</span>
+                            <span class="font-semibold text-gray-900" id="sumQty">{{ $order->items->sum(fn($item) => ($item->product->qty_per_box ?? 1) * $item->deliveredQty()) }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Subtotal</span>
+                            <span class="text-gray-600">Net Amount</span>
                             <span class="font-semibold text-gray-900">₹<span id="sumSubtotal">{{ number_format($order->subtotal, 2) }}</span></span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Shipping</span>
-                            <span class="font-semibold text-gray-900">₹{{ number_format($order->shipping_fee, 2) }}</span>
+                            <span class="text-gray-600">GST (18%)</span>
+                            <span class="font-semibold text-gray-900">₹<span id="sumGst">{{ number_format($order->gstAmount(), 2) }}</span></span>
                         </div>
                         <div class="flex justify-between items-center border-t border-gray-200 pt-3 mt-1">
-                            <span class="text-base font-bold text-gray-900">Total</span>
-                            <span class="text-xl font-bold text-blue-600">₹<span id="sumTotal">{{ number_format($order->total_amount, 2) }}</span></span>
+                            <span class="text-base font-bold text-gray-900">Total (incl. GST)</span>
+                            <span class="text-xl font-bold text-blue-600">₹<span id="sumTotal">{{ number_format($order->grandTotal(), 2) }}</span></span>
                         </div>
+                        @unless($order->gstBillable())
+                            <p class="text-[11px] text-amber-600">GST is billed to the customer once the order status is Confirmed.</p>
+                        @endunless
                     </div>
                     <p class="text-[11px] text-gray-400 mt-3">Live preview — final amounts saved on submit.</p>
                 </div>
@@ -228,45 +269,60 @@
 </div>
 
 <script>
-    const SHIPPING_FEE = {{ (float) $order->shipping_fee }};
+    const GST_RATE = {{ \App\Models\Order::GST_RATE }};
 
     function money(n) {
         return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function recalcRow(input) {
-        const row = input.closest('.item-row');
-        const perBox = parseInt(row.dataset.perBox) || 1;
-        const qty = parseInt(row.querySelector('.qty-input').value) || 0;
-        const price = parseFloat(row.querySelector('.price-input').value) || 0;
-
-        const totalQtyEl = row.querySelector('.total-qty');
-        const subtotalEl = row.querySelector('.line-subtotal');
-        if (totalQtyEl) totalQtyEl.textContent = perBox * qty;
-        if (subtotalEl) subtotalEl.textContent = money(price * perBox * qty);
-
         recalcGrandTotals();
     }
 
+    // GST is always calculated at 18% for the admin, live as prices/quantities change.
     function recalcGrandTotals() {
-        let totalItems = 0, totalQty = 0, grandSub = 0;
+        const rate = GST_RATE;
+        let totalItems = 0, totalQty = 0, grandSub = 0, grandGst = 0;
+
         document.querySelectorAll('.item-row').forEach(function (row) {
             const perBox = parseInt(row.dataset.perBox) || 1;
             const qty = parseInt(row.querySelector('.qty-input').value) || 0;
             const price = parseFloat(row.querySelector('.price-input').value) || 0;
+            // Billed on delivered qty; empty (or >= ordered) = delivered in full.
+            const deliveredRaw = row.querySelector('.delivered-input').value;
+            const billedQty = deliveredRaw === '' ? qty : Math.min(parseInt(deliveredRaw) || 0, qty);
+
+            const net = price * perBox * billedQty;
+            const gst = Math.round(net * rate * 100) / 100;
+
+            const totalQtyEl = row.querySelector('.total-qty');
+            const subtotalEl = row.querySelector('.line-subtotal');
+            const gstEl = row.querySelector('.line-gst');
+            const lineTotalEl = row.querySelector('.line-total');
+            if (totalQtyEl) totalQtyEl.textContent = perBox * billedQty;
+            if (subtotalEl) subtotalEl.textContent = money(net);
+            if (gstEl) gstEl.textContent = money(gst);
+            if (lineTotalEl) lineTotalEl.textContent = money(net + gst);
+
             totalItems += qty;
-            totalQty += perBox * qty;
-            grandSub += price * perBox * qty;
+            totalQty += perBox * billedQty;
+            grandSub += net;
+            grandGst += gst;
         });
 
         const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setText('grandTotalItems', totalItems);
         setText('grandTotalQty', totalQty);
         setText('grandSubtotal', money(grandSub));
+        setText('grandGst', money(grandGst));
+        setText('grandLineTotal', money(grandSub + grandGst));
         setText('sumItems', totalItems);
         setText('sumQty', totalQty);
         setText('sumSubtotal', money(grandSub));
-        setText('sumTotal', money(grandSub + SHIPPING_FEE));
+        setText('sumGst', money(grandGst));
+        setText('sumTotal', money(grandSub + grandGst));
     }
+
+    document.addEventListener('DOMContentLoaded', recalcGrandTotals);
 </script>
 @endsection

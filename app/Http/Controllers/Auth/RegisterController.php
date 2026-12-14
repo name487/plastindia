@@ -18,9 +18,23 @@ class RegisterController extends Controller
     {
     }
 
-    public function showRegisterForm()
+    public function showRegisterForm(Request $request)
     {
-        return view('auth.register');
+        return view('auth.register', $this->generateCaptcha($request));
+    }
+
+    /**
+     * Generate a simple arithmetic captcha, store the answer in the session
+     * and return the operands for the view.
+     */
+    private function generateCaptcha(Request $request): array
+    {
+        $a = random_int(1, 9);
+        $b = random_int(1, 9);
+
+        $request->session()->put('captcha_answer', $a + $b);
+
+        return ['captchaA' => $a, 'captchaB' => $b];
     }
 
     public function register(Request $request)
@@ -34,7 +48,17 @@ class RegisterController extends Controller
             'company_name' => 'nullable|max:255',
             'complete_address' => 'nullable|max:500',
             'delivery_address' => 'nullable|max:500',
+            'captcha' => ['required', 'integer', function ($attribute, $value, $fail) use ($request) {
+                $answer = $request->session()->get('captcha_answer');
+
+                if ($answer === null || (int) $value !== (int) $answer) {
+                    $fail('The security check answer is incorrect. Please try again.');
+                }
+            }],
         ]);
+
+        // Invalidate the captcha so the same answer cannot be reused.
+        $request->session()->forget('captcha_answer');
 
         $user = User::create([
             'name' => $validated['name'],
