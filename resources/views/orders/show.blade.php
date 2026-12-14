@@ -7,7 +7,7 @@
         <div class="mx-auto px-2 sm:px-4" style="max-width: 80rem;">
             <!-- Header -->
             <div class="mb-8">
-                <a href="{{ route('orders.index') }}" class="text-brand-text hover:text-gray-900 font-semibold mb-4 inline-flex items-center gap-2 transition">
+                <a href="{{ route('orders.index') }}" class="text-blue-600 hover:text-blue-800 font-semibold mb-4 inline-flex items-center gap-2 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                     </svg>
@@ -22,7 +22,7 @@
                     <div class="flex items-center gap-3 flex-wrap">
                         @if($order->status !== 'pending')
                         <a href="{{ route('orders.invoice', $order) }}"
-                           class="inline-flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-dark text-gray-900 text-sm font-semibold rounded-lg shadow-md transition w-fit">
+                           class="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-md transition w-fit">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
                             </svg>
@@ -175,7 +175,7 @@
                             @endif
                             <div class="flex justify-between items-center border-t border-gray-200 pt-2 mt-1">
                                 <span class="text-base font-bold text-gray-900">Total</span>
-                                <span class="text-xl font-bold text-brand-text">₹{{ number_format($order->customerTotal(), 2) }}</span>
+                                <span class="text-xl font-bold text-blue-600">₹{{ number_format($order->customerTotal(), 2) }}</span>
                             </div>
                             @unless($showGst)
                                 <p class="text-[11px] text-amber-600 pt-1">18% GST will be added to your total once the order is confirmed.</p>
@@ -198,14 +198,14 @@
                                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                                     <h3 class="font-semibold text-gray-900 mb-2">PI (Proforma Invoice)</h3>
                                     @if($order->pi_file)
-                                        <a href="{{ asset($order->pi_file) }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ asset($order->pi_file) }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21l-8.5-10.5a1 1 0 0 1 0-1.41l8.5-8.59m0 0l8.5 8.59a1 1 0 0 1 0 1.41L12 21z"></path>
                                             </svg>
                                             Download PDF
                                         </a>
                                     @else
-                                        <a href="{{ $order->pi_link }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ $order->pi_link }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                             </svg>
@@ -219,14 +219,14 @@
                                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                                     <h3 class="font-semibold text-gray-900 mb-2">Invoice</h3>
                                     @if($order->invoice_file)
-                                        <a href="{{ asset($order->invoice_file) }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ asset($order->invoice_file) }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21l-8.5-10.5a1 1 0 0 1 0-1.41l8.5-8.59m0 0l8.5 8.59a1 1 0 0 1 0 1.41L12 21z"></path>
                                             </svg>
                                             Download PDF
                                         </a>
                                     @else
-                                        <a href="{{ $order->invoice_link }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ $order->invoice_link }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                             </svg>
@@ -240,14 +240,14 @@
                                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                                     <h3 class="font-semibold text-gray-900 mb-2">Docket No</h3>
                                     @if($order->docket_file)
-                                        <a href="{{ asset($order->docket_file) }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ asset($order->docket_file) }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21l-8.5-10.5a1 1 0 0 1 0-1.41l8.5-8.59m0 0l8.5 8.59a1 1 0 0 1 0 1.41L12 21z"></path>
                                             </svg>
                                             Download PDF
                                         </a>
                                     @else
-                                        <a href="{{ $order->docket_link }}" target="_blank" class="text-brand-text hover:text-gray-900 font-semibold text-sm inline-flex items-center gap-2">
+                                        <a href="{{ $order->docket_link }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm inline-flex items-center gap-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                             </svg>
@@ -262,7 +262,7 @@
 
                 <!-- Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('orders.index') }}" class="flex-1 px-6 py-3 bg-brand hover:bg-brand-dark text-gray-900 font-bold rounded-lg text-center transition">
+                    <a href="{{ route('orders.index') }}" class="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-center transition">
                         Back to Orders
                     </a>
                     @if(in_array($order->status, ['pending', 'confirmed']))

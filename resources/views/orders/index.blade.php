@@ -59,7 +59,7 @@
                                         </td>
                                         <td class="px-6 py-4 text-center">
                                             <div class="flex gap-2 justify-center">
-                                                <a href="{{ route('orders.show', $order) }}" class="px-4 py-2 text-sm bg-brand hover:bg-brand-dark text-gray-900 rounded font-semibold transition">
+                                                <a href="{{ route('orders.show', $order) }}" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded font-semibold transition">
                                                     View
                                                 </a>
                                                 @if(in_array($order->status, ['pending', 'confirmed']))
@@ -109,7 +109,7 @@
 
                                 <!-- Actions -->
                                 <div class="flex gap-2">
-                                    <a href="{{ route('orders.show', $order) }}" class="flex-1 px-4 py-2 text-center text-sm bg-brand hover:bg-brand-dark text-gray-900 rounded font-semibold transition">
+                                    <a href="{{ route('orders.show', $order) }}" class="flex-1 px-4 py-2 text-center text-sm bg-blue-600 hover:bg-blue-700 text-white rounded font-semibold transition">
                                         View Details
                                     </a>
                                     @if(in_array($order->status, ['pending', 'confirmed']))
@@ -142,7 +142,7 @@
                     </div>
                     <h3 class="text-2xl font-bold text-gray-900 mb-2">No Orders Yet</h3>
                     <p class="text-gray-600 mb-8 text-lg">You haven't placed any orders yet. Start exploring our products and place your first order!</p>
-                    <a href="{{ route('home') }}" class="inline-block px-8 py-3 bg-gradient-to-r from-brand to-brand-dark hover:from-brand-dark hover:to-brand-dark text-gray-900 rounded-lg font-semibold shadow-md transition transform hover:scale-105">
+                    <a href="{{ route('home') }}" class="inline-block px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-lg font-semibold shadow-md transition transform hover:scale-105">
                         Start Shopping
                     </a>
                 </div>

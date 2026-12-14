@@ -5,7 +5,7 @@
 @section('content')
 
     <!-- Header Banner with Gradient Background -->
-    <div class="relative overflow-hidden bg-gradient-to-r from-brand via-brand to-brand-dark" style="padding-top: 50px; padding-bottom: 50px;">
+    <div class="relative overflow-hidden bg-gradient-to-r from-blue-600 via-blue-500 to-blue-700" style="padding-top: 50px; padding-bottom: 50px;">
         <!-- Decorative elements -->
         <div class="absolute top-0 left-0 w-64 h-64 md:w-96 md:h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2"></div>
         <div class="absolute bottom-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2"></div>
@@ -13,12 +13,12 @@
         <!-- Content -->
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             @if($currentCategory)
-                <p style="color: rgba(17, 24, 39, 0.7);" class="text-xs md:text-base font-semibold uppercase tracking-widest mb-2 md:mb-4">Category</p>
-                <h1 style="color: #111827;" class="text-3xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight">{{ $currentCategory->name }}</h1>
-                <p style="color: rgba(17, 24, 39, 0.8);" class="text-sm md:text-2xl font-medium">Explore our premium collection of {{ strtolower($currentCategory->name) }} products</p>
+                <p style="color: rgba(255, 255, 255, 0.8);" class="text-xs md:text-base font-semibold uppercase tracking-widest mb-2 md:mb-4">Category</p>
+                <h1 style="color: white;" class="text-3xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight">{{ $currentCategory->name }}</h1>
+                <p style="color: rgba(255, 255, 255, 0.9);" class="text-sm md:text-2xl font-medium">Explore our premium collection of {{ strtolower($currentCategory->name) }} products</p>
             @else
-                <h1 style="color: #111827;" class="text-3xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight">All Products</h1>
-                <p style="color: rgba(17, 24, 39, 0.8);" class="text-sm md:text-2xl font-medium">Discover our wide range of premium products</p>
+                <h1 style="color: white;" class="text-3xl md:text-7xl font-bold mb-3 md:mb-6 tracking-tight">All Products</h1>
+                <p style="color: rgba(255, 255, 255, 0.9);" class="text-sm md:text-2xl font-medium">Discover our wide range of premium products</p>
             @endif
         </div>
     </div>
@@ -29,7 +29,7 @@
             <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <!-- Layout Switcher Left Side - Hidden on Mobile -->
                 <div class="hidden md:flex gap-2 border border-gray-300 rounded-lg p-2 bg-gray-50">
-                    <button onclick="setLayout(1)" class="layout-btn px-3 py-2 rounded text-sm font-semibold bg-brand text-gray-900 transition hover:bg-brand-dark" data-layout="1" title="List View - 1 per row">
+                    <button onclick="setLayout(1)" class="layout-btn px-3 py-2 rounded text-sm font-semibold bg-blue-600 text-white transition hover:bg-blue-700" data-layout="1" title="List View - 1 per row">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <rect x="3" y="3" width="18" height="4" rx="1"></rect>
                             <rect x="3" y="9" width="18" height="4" rx="1"></rect>
@@ -80,7 +80,7 @@
                     @if($currentCategory)
                         <input type="hidden" name="category" value="{{ $currentCategory->id }}">
                     @endif
-                    <button type="submit" class="px-6 py-2 bg-brand hover:bg-brand-dark text-gray-900 rounded-lg text-sm font-semibold transition md:px-6 md:py-2">
+                    <button type="submit" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition md:px-6 md:py-2">
                         Search
                     </button>
                 </form>
@@ -97,14 +97,14 @@
 
             // Reset all buttons
             buttons.forEach(btn => {
-                btn.classList.remove('bg-brand', 'text-white');
+                btn.classList.remove('bg-blue-600', 'text-white');
                 btn.classList.add('text-gray-600', 'hover:text-gray-700');
             });
 
             // Find and highlight the clicked button
             const clickedBtn = event.target.closest('button');
             if (clickedBtn) {
-                clickedBtn.classList.add('bg-brand', 'text-white');
+                clickedBtn.classList.add('bg-blue-600', 'text-white');
                 clickedBtn.classList.remove('text-gray-600', 'hover:text-gray-700');
             }
 
@@ -130,12 +130,12 @@
                 <div class="hidden lg:block w-72 flex-shrink-0">
                     <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 sticky top-24">
                         <div class="flex items-center gap-3 mb-6">
-                            <div class="h-0.5 w-8 bg-brand"></div>
+                            <div class="h-0.5 w-8 bg-blue-600"></div>
                             <h3 class="text-lg font-bold text-gray-900">All Categories</h3>
                         </div>
                         <div class="space-y-3">
                             @foreach($categories as $cat)
-                                <a href="/?category={{ $cat->id }}" class="group block px-4 py-3 rounded-lg transition {{ $currentCategory && $cat->id === $currentCategory->id ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-brand text-blue-700' : 'hover:bg-gray-50 border-l-4 border-gray-200 hover:border-blue-300 text-gray-700 hover:text-brand-text' }}">
+                                <a href="/?category={{ $cat->id }}" class="group block px-4 py-3 rounded-lg transition {{ $currentCategory && $cat->id === $currentCategory->id ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-600 text-blue-700' : 'hover:bg-gray-50 border-l-4 border-gray-200 hover:border-blue-300 text-gray-700 hover:text-blue-600' }}">
                                     <h4 class="font-semibold text-sm transition">{{ $cat->name }}</h4>
                                 </a>
                             @endforeach
@@ -166,7 +166,7 @@
                                 <!-- Product Details -->
                                 <div class="p-6">
                                     @if($product->category)
-                                        <p class="text-xs font-semibold text-brand-text uppercase tracking-widest mb-3">{{ $product->category->name }}</p>
+                                        <p class="text-xs font-semibold text-blue-600 uppercase tracking-widest mb-3">{{ $product->category->name }}</p>
                                     @endif
 
                                     <h3 class="text-sm font-bold text-gray-900 mb-3 min-h-10">{{ $product->name }}</h3>
@@ -201,7 +201,7 @@
                                                 $qtyInCart = $cartItems->get($product->id)?->quantity ?? 1;
                                             @endphp
                                             <input type="number" name="quantity" value="{{ $qtyInCart }}" min="1" max="999" autocomplete="off" class="flex-1 px-3 py-2 border border-gray-300 rounded text-center text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none hover:border-gray-400 transition">
-                                            <button type="submit" class="flex-1 px-3 py-2 bg-brand hover:bg-brand-dark text-gray-900 rounded text-sm font-semibold shadow-md transition hover:shadow-lg active:scale-95 addToCartBtn">
+                                            <button type="submit" class="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-semibold shadow-md transition hover:shadow-lg active:scale-95 addToCartBtn">
                                                 Add
                                             </button>
                                         </div>

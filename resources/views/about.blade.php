@@ -4,25 +4,25 @@
 
 @section('content')
 <!-- Hero Section -->
-<div class="bg-gradient-to-r from-brand to-brand-dark text-gray-900 py-16">
+<div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
     <!-- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 class="text-4xl font-bold mb-4">About Plast India</h1>
-            <p class="text-xl text-gray-700">Learn more about our company and mission</p>
+            <p class="text-xl text-blue-100">Learn more about our company and mission</p>
         </div> -->
 
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 
-        <h1 class="text-3xl font-bold text-gray-900">About Us</h1>
+        <h1 class="text-3xl font-bold text-white">About Us</h1>
 
-        <ol class="flex items-center space-x-4 text-sm text-gray-700 pr-4">
+        <ol class="flex items-center space-x-4 text-sm text-blue-100 pr-4">
             <li>
-                <a href="{{ route('home') }}" class="hover:text-gray-900 transition-colors">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
             </li>
             &nbsp;&nbsp;&nbsp;
             <li class="flex items-center text-blue-300">
                 <span class="mx-2">/</span>
                 &nbsp;&nbsp;&nbsp;
-                <span class="text-gray-900 font-medium">About Us</span>
+                <span class="text-white font-medium">About Us</span>
             </li>
         </ol>
 
@@ -107,13 +107,13 @@
 
                 <div
                     class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-brand-text">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">Raw
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Raw
                         Material</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Tailored plastic solutions designed specifically to
                         your industrial specifications and requirements.</p>
@@ -121,13 +121,13 @@
 
                 <div
                     class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-brand-text">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">Plastic
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Plastic
                         Manufacturing Unit</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">The production work is taken under supervision of
                         skilled and qualified operators working with the us for more than 20 years.We have new advance
@@ -136,13 +136,13 @@
 
                 <div
                     class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-brand-text">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">Mold
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Mold
                         Making</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Plast India Group of Companies is a complete
                         package as it provides service from the primary stage of research and development to
@@ -245,7 +245,7 @@
     <!-- Statistics Section -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 my-16 pt-16 border-t border-gray-200">
         <div class="text-center">
-            <div class="text-4xl font-bold text-brand-text mb-2">1000+</div>
+            <div class="text-4xl font-bold text-blue-600 mb-2">1000+</div>
             <p class="text-gray-600 text-lg">Products</p>
         </div>
         <div class="text-center">

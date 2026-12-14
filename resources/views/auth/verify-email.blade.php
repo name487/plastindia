@@ -21,7 +21,7 @@
             <p class="text-gray-700 mb-3">
                 We've sent a verification link to:
             </p>
-            <p class="font-semibold text-brand-text text-center mb-4">
+            <p class="font-semibold text-blue-600 text-center mb-4">
                 {{ auth()->user()->email }}
             </p>
             <p class="text-gray-600 text-sm">
@@ -35,7 +35,7 @@
             </p>
             <form method="POST" action="{{ route('verification.resend') }}">
                 @csrf
-                <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-gray-900 font-bold py-2 px-4 rounded">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                     Resend Verification Email
                 </button>
             </form>

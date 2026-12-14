@@ -99,11 +99,11 @@
                         </div>
 
                         @auth
-                            <a href="{{ route('checkout') }}" class="w-full block text-center px-6 py-3 bg-brand hover:bg-brand-dark text-gray-900 font-bold rounded-lg shadow-md transition">
+                            <a href="{{ route('checkout') }}" class="w-full block text-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition">
                                 Proceed to Checkout
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="w-full block text-center px-6 py-3 bg-brand hover:bg-brand-dark text-gray-900 font-bold rounded-lg shadow-md transition">
+                            <a href="{{ route('login') }}" class="w-full block text-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition">
                                 Login to Checkout
                             </a>
                         @endauth
@@ -117,7 +117,7 @@
                 </svg>
                 <h2 class="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
                 <p class="text-gray-600 mb-6">Add some products to get started!</p>
-                <a href="/" class="inline-block px-6 py-3 bg-brand hover:bg-brand-dark text-gray-900 font-bold rounded-lg shadow-md transition">
+                <a href="/" class="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition">
                     Continue Shopping
                 </a>
             </div>

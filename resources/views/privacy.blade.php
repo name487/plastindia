@@ -3,22 +3,22 @@
 @section('title', 'Privacy Policy')
 
 @section('content')
-<div class="bg-gradient-to-r from-brand to-brand-dark text-gray-900 py-16">
+<div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
 
 
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 
-        <h1 class="text-3xl font-bold text-gray-900">Privacy Policy</h1>
+        <h1 class="text-3xl font-bold text-white">Privacy Policy</h1>
 
-        <ol class="flex items-center space-x-4 text-sm text-gray-700 pr-4">
+        <ol class="flex items-center space-x-4 text-sm text-blue-100 pr-4">
             <li>
-                <a href="{{ route('home') }}" class="hover:text-gray-900 transition-colors">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
             </li>
             &nbsp;&nbsp;&nbsp;
             <li class="flex items-center text-blue-300">
                 <span class="mx-2">/</span>
                 &nbsp;&nbsp;&nbsp;
-                <span class="text-gray-900 font-medium">Privacy Policy</span>
+                <span class="text-white font-medium">Privacy Policy</span>
             </li>
         </ol>
 

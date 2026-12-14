@@ -7,22 +7,22 @@ div#multiSelectDropdown {
 }
 </style>
 @section('content')
-<div class="bg-gradient-to-r from-brand to-brand-dark text-gray-900 py-16">
+<div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
 
 
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 
-        <h1 class="text-3xl font-bold text-gray-900">Contact Us</h1>
+        <h1 class="text-3xl font-bold text-white">Contact Us</h1>
 
-        <ol class="flex items-center space-x-4 text-sm text-gray-700 pr-4">
+        <ol class="flex items-center space-x-4 text-sm text-blue-100 pr-4">
             <li>
-                <a href="{{ route('home') }}" class="hover:text-gray-900 transition-colors">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
             </li>
             &nbsp;&nbsp;&nbsp;
             <li class="flex items-center text-blue-300">
                 <span class="mx-2">/</span>
                 &nbsp;&nbsp;&nbsp;
-                <span class="text-gray-900 font-medium">Contact Us</span>
+                <span class="text-white font-medium">Contact Us</span>
             </li>
         </ol>
 
@@ -113,7 +113,7 @@ div#multiSelectDropdown {
                         <label
                             class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-sm text-gray-700">
                             <input type="checkbox" value="{{ $product->id }}"
-                                class="product-checkbox w-4 h-4 rounded text-brand-text border-gray-300 focus:ring-blue-500"
+                                class="product-checkbox w-4 h-4 rounded text-blue-600 border-gray-300 focus:ring-blue-500"
                                 {{ in_array($product->id, old('products', [])) ? 'checked' : '' }}>
                             {{ $product->name }}
                         </label>
@@ -145,7 +145,7 @@ div#multiSelectDropdown {
                     <div
                         class="flex items-center gap-3 bg-gray-100 px-5 py-3 rounded-lg border border-gray-300 select-none">
                         <span class="text-lg font-bold text-gray-800">{{ session('captcha_num1') }}</span>
-                        <span class="text-lg font-bold text-brand-text">+</span>
+                        <span class="text-lg font-bold text-blue-600">+</span>
                         <span class="text-lg font-bold text-gray-800">{{ session('captcha_num2') }}</span>
                         <span class="text-lg font-bold text-gray-800">=</span>
                         <span class="text-lg font-bold text-gray-400">?</span>
@@ -159,13 +159,13 @@ div#multiSelectDropdown {
 
            
             <button type="submit"
-                class="col-span-2 w-full bg-brand hover:bg-brand-dark text-gray-900 font-medium py-3 rounded-lg transition text-lg">
+                class="col-span-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg">
                 Send Message
             </button>
         </form>
 
         <p class="text-center text-gray-600 mt-6">
-            <a href="{{ route('home') }}" class="text-brand-text hover:text-gray-900 font-medium">Back to Home</a>
+            <a href="{{ route('home') }}" class="text-blue-600 hover:text-blue-800 font-medium">Back to Home</a>
         </p>
     </div>
 </div> -->
@@ -193,7 +193,7 @@ div#multiSelectDropdown {
                     <div>
                         <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">E-mail</h4>
                         <a href="mailto:sharadjaswani@yahoo.in"
-                            class="text-brand-text hover:text-gray-900 underline">sharadjaswani@yahoo.in</a>
+                            class="text-blue-600 hover:text-blue-800 underline">sharadjaswani@yahoo.in</a>
                     </div>
 
                     <div>
@@ -221,7 +221,7 @@ div#multiSelectDropdown {
                             class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
 
                             <h3
-                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">
+                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                                 Company
                                 Address & Office Hours</h3>
                             <p class="text-gray-600 text-sm leading-relaxed">No. C-29/F, Malad Industrial Unit Co-Op.
@@ -235,19 +235,19 @@ div#multiSelectDropdown {
                             class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
 
                             <h3
-                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">
+                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                                 E-mail</h3>
 
 
                             <a href="mailto:sharadjaswani@yahoo.in"
-                                class="text-brand-text hover:text-gray-900 underline">sharadjaswani@yahoo.in</a>
+                                class="text-blue-600 hover:text-blue-800 underline">sharadjaswani@yahoo.in</a>
                         </div>
 
                         <div
                             class="group p-8 rounded-2xl border border-gray-100 bg-gray-50 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
 
                             <h3
-                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-text transition-colors">
+                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                                 Phone
                                 Numbers & Mobile Numbers</h3>
                             <div>
@@ -352,7 +352,7 @@ div#multiSelectDropdown {
                                 <label
                                     class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-sm text-gray-700">
                                     <input type="checkbox" value="{{ $product->id }}"
-                                        class="product-checkbox w-4 h-4 rounded text-brand-text border-gray-300 focus:ring-blue-500"
+                                        class="product-checkbox w-4 h-4 rounded text-blue-600 border-gray-300 focus:ring-blue-500"
                                         {{ in_array($product->id, old('products', [])) ? 'checked' : '' }}>
                                     {{ $product->name }}
                                 </label>
@@ -386,7 +386,7 @@ div#multiSelectDropdown {
                             <div
                                 class="flex items-center gap-2 bg-gray-100 px-4 py-3 rounded-lg border border-gray-300 select-none text-sm md:text-base">
                                 <span class="font-bold text-gray-800">{{ session('captcha_num1') }}</span>
-                                <span class="font-bold text-brand-text">+</span>
+                                <span class="font-bold text-blue-600">+</span>
                                 <span class="font-bold text-gray-800">{{ session('captcha_num2') }}</span>
                                 <span class="font-bold text-gray-800">=</span>
                                 <span class="font-bold text-gray-400">?</span>
@@ -401,13 +401,13 @@ div#multiSelectDropdown {
 
 
                     <button type="submit"
-                        class="col-span-2 w-full bg-brand hover:bg-brand-dark text-gray-900 font-medium py-3 rounded-lg transition text-lg">
+                        class="col-span-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg">
                         Send Message
                     </button>
                 </form>
 
                 <p class="text-center text-gray-600 mt-6">
-                    <a href="{{ route('home') }}" class="text-brand-text hover:text-gray-900 font-medium">Back to Home</a>
+                    <a href="{{ route('home') }}" class="text-blue-600 hover:text-blue-800 font-medium">Back to Home</a>
                 </p>
             </div>
         </div>

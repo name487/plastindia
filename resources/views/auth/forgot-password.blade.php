@@ -40,13 +40,13 @@
                 </div>
 
                 <button type="submit"
-                        class="w-full bg-brand hover:bg-brand-dark text-gray-900 font-medium py-2 rounded-lg transition">
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
                     Send New Password
                 </button>
             </form>
 
             <p class="text-center text-gray-600 mt-6">
-                <a href="{{ route('login') }}" class="text-brand-text hover:text-gray-900 font-medium">Back to Login</a>
+                <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-800 font-medium">Back to Login</a>
             </p>
         </div>
     </div>

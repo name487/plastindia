@@ -44,15 +44,15 @@
 
                 <!-- Menu Links -->
     <!--            <div class="hidden md:flex items-center gap-12">-->
-    <!--                <a href="{{ route('home') }}" class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">Home</a>-->
-    <!--                <a href="{{ route('about') }}" class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">About Us</a>-->
-    <!--                <a href="{{ route('contact') }}" class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">Contact Us</a>-->
+    <!--                <a href="{{ route('home') }}" class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">Home</a>-->
+    <!--                <a href="{{ route('about') }}" class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">About Us</a>-->
+    <!--                <a href="{{ route('contact') }}" class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">Contact Us</a>-->
     <!--            </div>-->
 
                 <!-- Auth Links & Cart -->
     <!--            <div class="flex items-center gap-2 md:gap-4">-->
                     <!-- Cart Link -->
-    <!--                <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-brand-text font-semibold transition relative" id="cartLink" style="display: inline-block;">-->
+    <!--                <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-blue-600 font-semibold transition relative" id="cartLink" style="display: inline-block;">-->
     <!--                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: block;">-->
     <!--                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>-->
     <!--                    </svg>-->
@@ -66,7 +66,7 @@
     <!--                @auth-->
     <!--                    <div class="flex items-center gap-2 md:gap-4">-->
     <!--                        <div class="relative" id="userMenu">-->
-    <!--                            <button id="userMenuBtn" class="text-gray-700 hover:text-brand-text font-semibold transition flex items-center gap-1 md:gap-2 text-sm md:text-base">-->
+    <!--                            <button id="userMenuBtn" class="text-gray-700 hover:text-blue-600 font-semibold transition flex items-center gap-1 md:gap-2 text-sm md:text-base">-->
     <!--                                <span class="hidden md:inline">{{ Auth::user()->name }}</span>-->
     <!--                                <span class="md:hidden">{{ substr(Auth::user()->name, 0, 1) }}</span>-->
     <!--                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">-->
@@ -86,10 +86,10 @@
     <!--                        </div>-->
     <!--                    </div>-->
     <!--                @else-->
-    <!--                    <a href="{{ route('login') }}" class="hidden md:inline px-6 py-2 text-gray-700 hover:text-brand-text font-semibold transition">-->
+    <!--                    <a href="{{ route('login') }}" class="hidden md:inline px-6 py-2 text-gray-700 hover:text-blue-600 font-semibold transition">-->
     <!--                        Login-->
     <!--                    </a>-->
-    <!--                    <a href="{{ route('register') }}" class="px-3 md:px-6 py-2 bg-brand hover:bg-brand-dark text-gray-900 rounded-lg text-xs md:text-sm font-semibold shadow-md transition">-->
+    <!--                    <a href="{{ route('register') }}" class="px-3 md:px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs md:text-sm font-semibold shadow-md transition">-->
     <!--                        Sign Up-->
     <!--                    </a>-->
     <!--                @endauth-->
@@ -114,12 +114,12 @@
 
                 <div class="hidden md:flex items-center gap-12">
                     <a href="{{ route('home') }}"
-                        class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">Home</a>
+                        class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">Home</a>
                     <a href="{{ route('about') }}"
-                        class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">About
+                        class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">About
                         Us</a>
                     <a href="{{ route('contact') }}"
-                        class="text-gray-700 hover:text-brand-text font-semibold transition text-sm lg:text-base">Contact
+                        class="text-gray-700 hover:text-blue-600 font-semibold transition text-sm lg:text-base">Contact
                         Us</a>
                 </div>
 
@@ -127,7 +127,7 @@
                 <div class="flex items-center gap-2 md:gap-4">
 
                     <a href="{{ route('cart.index') }}"
-                        class="text-gray-700 hover:text-brand-text font-semibold transition relative" id="cartLink"
+                        class="text-gray-700 hover:text-blue-600 font-semibold transition relative" id="cartLink"
                         style="display: inline-block;">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             style="display: block;">
@@ -150,7 +150,7 @@
                     <div class="flex items-center gap-2 md:gap-4">
                         <div class="relative" id="userMenu">
                             <button id="userMenuBtn"
-                                class="text-gray-700 hover:text-brand-text font-semibold transition flex items-center gap-1 md:gap-2 text-sm md:text-base">
+                                class="text-gray-700 hover:text-blue-600 font-semibold transition flex items-center gap-1 md:gap-2 text-sm md:text-base">
                                 <span class="hidden md:inline">{{ Auth::user()->name }}</span>
                                 <span class="md:hidden">{{ substr(Auth::user()->name, 0, 1) }}</span>
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -178,11 +178,11 @@
                     </div>
                     @else
                     <a href="{{ route('login') }}"
-                        class="px-3 md:px-6 py-2 text-gray-700 hover:text-brand-text font-semibold transition text-xs md:text-sm">
+                        class="px-3 md:px-6 py-2 text-gray-700 hover:text-blue-600 font-semibold transition text-xs md:text-sm">
                         Login
                     </a>
                     <a href="{{ route('register') }}"
-                        class="px-3 md:px-6 py-2 bg-brand hover:bg-brand-dark text-gray-900 rounded-lg text-xs md:text-sm font-semibold shadow-md transition">
+                        class="px-3 md:px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs md:text-sm font-semibold shadow-md transition">
                         Sign Up
                     </a>
                     @endauth
@@ -274,13 +274,13 @@
         @if(session('message'))
             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 shadow-lg max-w-sm animate-slide-in">
                 <div class="flex gap-3">
-                    <svg class="w-5 h-5 text-brand-text flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M18 5v8a2 2 0 01-2 2h-5l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2h12a2 2 0 012 2zm-11-1a1 1 0 11-2 0 1 1 0 012 0zm5 0a1 1 0 11-2 0 1 1 0 012 0zm4 0a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"></path>
                     </svg>
                     <div class="flex-1">
                         <p class="text-sm font-semibold text-blue-800">{{ session('message') }}</p>
                     </div>
-                    <button onclick="this.parentElement.parentElement.remove()" class="text-brand-text hover:text-gray-900 flex-shrink-0">
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-blue-600 hover:text-blue-800 flex-shrink-0">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                     </button>
                 </div>
@@ -327,13 +327,13 @@
     <!--        <div class="flex flex-col md:flex-row justify-between items-center gap-4">-->
     <!--            <p class="text-gray-600 text-sm">&copy; 2026 Plast India. All rights reserved.</p>-->
     <!--            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">-->
-    <!--                <a href="{{ route('about') }}" class="text-gray-600 hover:text-brand-text transition">About Us</a>-->
+    <!--                <a href="{{ route('about') }}" class="text-gray-600 hover:text-blue-600 transition">About Us</a>-->
     <!--                <span class="text-gray-300">|</span>-->
-    <!--                <a href="{{ route('contact') }}" class="text-gray-600 hover:text-brand-text transition">Contact Us</a>-->
+    <!--                <a href="{{ route('contact') }}" class="text-gray-600 hover:text-blue-600 transition">Contact Us</a>-->
     <!--                <span class="text-gray-300">|</span>-->
-    <!--                <a href="{{ route('privacy') }}" class="text-gray-600 hover:text-brand-text transition">Privacy Policy</a>-->
+    <!--                <a href="{{ route('privacy') }}" class="text-gray-600 hover:text-blue-600 transition">Privacy Policy</a>-->
     <!--                <span class="text-gray-300">|</span>-->
-    <!--                <a href="{{ route('terms') }}" class="text-gray-600 hover:text-brand-text transition">Terms & Conditions</a>-->
+    <!--                <a href="{{ route('terms') }}" class="text-gray-600 hover:text-blue-600 transition">Terms & Conditions</a>-->
     <!--            </div>-->
     <!--        </div>-->
     <!--    </div>-->
@@ -355,20 +355,20 @@
                 <div>
                     <h3 class="text-black font-semibold mb-6">Quick Links</h3>
                     <ul class="space-y-4 text-sm">
-                        <li><a href="{{ route('about') }}" class="hover:text-brand-text transition-colors">About Us</a>
+                        <li><a href="{{ route('about') }}" class="hover:text-blue-600 transition-colors">About Us</a>
                         </li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-brand-text transition-colors">Contact
+                        <li><a href="{{ route('contact') }}" class="hover:text-blue-600 transition-colors">Contact
                                 Us</a></li>
-                        <li><a href="{{ route('home') }}" class="hover:text-brand-text transition-colors">Home</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-blue-600 transition-colors">Home</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3 class="text-black font-semibold mb-6">Support</h3>
                     <ul class="space-y-4 text-sm">
-                        <li><a href="{{ route('privacy') }}" class="hover:text-brand-text transition-colors">Privacy
+                        <li><a href="{{ route('privacy') }}" class="hover:text-blue-600 transition-colors">Privacy
                                 Policy</a></li>
-                        <li><a href="{{ route('terms') }}" class="hover:text-brand-text transition-colors">Terms &
+                        <li><a href="{{ route('terms') }}" class="hover:text-blue-600 transition-colors">Terms &
                                 Conditions</a></li>
 
                     </ul>
@@ -378,7 +378,7 @@
                     <h3 class="text-black font-semibold mb-6">Reach Us</h3>
                     <p class="text-gray-700">C-29/F, Malad Industrial Unit Co-Op. Society,<br>Malad (West), Mumbai,
                         400064</p>
-                    <p class="text-brand-text font-medium">+91-9819715788</p>
+                    <p class="text-blue-600 font-medium">+91-9819715788</p>
                     <h4 class="text-black font-semibold mb-3">Download App</h4>
 
                     @php
