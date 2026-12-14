@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -44,19 +45,16 @@ class AuthController extends Controller
                 'is_active' => 0,
             ]);
 
-            // Generate verification URL (web route so user sees a proper page)
-            $verificationUrl = URL::temporarySignedRoute(
-                'verification.verify',
-                now()->addHours(24),
-                ['id' => $user->id, 'hash' => sha1($user->email)]
-            );
-
-            // Send verification email
-            Mail::to($user->email)->send(new VerifyEmail($user, $verificationUrl));
+            // Send verification email. If sending fails the account still exists,
+            // so the app can retry with /auth/resend-verification.
+            $emailSent = $this->sendVerificationEmail($user);
 
             return response()->json([
                 'success' => true,
-                'message' => 'Registration successful. Please check your email to verify your account.',
+                'message' => $emailSent
+                    ? 'Registration successful. Please check your email to verify your account.'
+                    : 'Registration successful, but we could not send the verification email. Please use "Resend verification email" or try again later.',
+                'email_sent' => $emailSent,
                 'data' => [
                     'user_id' => $user->id,
                     'name' => $user->name,
@@ -204,33 +202,78 @@ class AuthController extends Controller
      */
     public function resendVerification(Request $request)
     {
-        $user = $request->user();
+        try {
+            $validated = $request->validate([
+                'email' => 'required|email',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
+        }
 
-        if ($user->hasVerifiedEmail()) {
+        $user = User::where('email', $validated['email'])->first();
+
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No account found with that email address.',
+            ], 404);
+        }
+
+        if ($user->is_active || $user->hasVerifiedEmail()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Email already verified',
+                'message' => 'Email already verified. You can sign in now.',
                 'data' => ['email_verified' => true],
             ]);
         }
 
-        // Generate verification URL
+        if (!$this->sendVerificationEmail($user)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'We could not send the verification email right now. Please try again later.',
+            ], 503);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Verification email sent to ' . $user->email,
+            'data' => ['email' => $user->email],
+        ]);
+    }
+
+    /**
+     * Send the verification email (link opens the website's verify page).
+     * Returns false and logs the reason if sending fails.
+     */
+    private function sendVerificationEmail(User $user): bool
+    {
         $verificationUrl = URL::temporarySignedRoute(
-            'api.verify-email',
+            'verification.verify',
             now()->addHours(24),
             ['id' => $user->id, 'hash' => sha1($user->email)]
         );
 
-        // Send verification email
-        Mail::to($user->email)->send(new VerifyEmail($user, $verificationUrl));
+        try {
+            Mail::to($user->email)->send(new VerifyEmail($user, $verificationUrl));
+        } catch (\Throwable $e) {
+            Log::error('Verification email failed', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage(),
+            ]);
+            return false;
+        }
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Verification email resent',
-            'data' => [
-                'email' => $user->email,
-            ],
-        ]);
+        if (in_array(config('mail.default'), ['log', 'array'], true)) {
+            Log::error('Verification email was NOT delivered: MAIL_MAILER is "' . config('mail.default') . '". Set SMTP settings in .env.', [
+                'user_id' => $user->id,
+            ]);
+        }
+
+        return true;
     }
 
     /**
