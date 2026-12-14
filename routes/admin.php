@@ -10,6 +10,13 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\SetAdminSessionCookie;
 
 Route::prefix('admin')->middleware(SetAdminSessionCookie::class)->group(function () {
+    // /admin -> dashboard when logged in as admin, otherwise the admin login page
+    Route::get('/', function () {
+        return auth('admin')->check()
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('admin.login');
+    })->name('admin.home');
+
     // Auth Routes (No middleware)
     Route::middleware('guest:admin')->group(function () {
         Route::get('/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
