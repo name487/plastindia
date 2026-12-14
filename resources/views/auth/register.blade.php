@@ -155,7 +155,7 @@
                 <!-- Submit Button -->
                 <button type="submit"
                         id="registerSubmitBtn"
-                        class="col-span-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg disabled:opacity-60 disabled:cursor-not-allowed">
+                        class="col-span-2 w-full bg-brand hover:bg-brand-dark text-gray-900 font-medium py-3 rounded-lg transition text-lg disabled:opacity-60 disabled:cursor-not-allowed">
                     Create Account
                 </button>
             </form>
@@ -163,7 +163,7 @@
             <!-- Sign In Link -->
             <p class="text-center text-gray-600 mt-6">
                 Already have an account?
-                <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-800 font-medium">Sign in</a>
+                <a href="{{ route('login') }}" class="text-brand-text hover:text-gray-900 font-medium">Sign in</a>
             </p>
         </div>
     </div>

@@ -5,7 +5,7 @@
 @section('content')
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="mb-8">
-            <a href="{{ route('profile.index') }}" class="text-blue-600 hover:text-blue-800 font-semibold mb-4 inline-block">← Back to Profile</a>
+            <a href="{{ route('profile.index') }}" class="text-brand-text hover:text-gray-900 font-semibold mb-4 inline-block">← Back to Profile</a>
             <h1 class="text-4xl font-bold text-gray-900">Change Password</h1>
             <p class="text-gray-600 mt-2">Keep your account secure</p>
         </div>

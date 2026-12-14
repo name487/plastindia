@@ -5,7 +5,7 @@
     <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="text-center mb-6">
             <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
-                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-8 h-8 text-brand-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                 </svg>
             </div>
@@ -39,7 +39,7 @@
             <p class="text-gray-700 text-sm leading-relaxed">
                 We've sent a verification email to:
             </p>
-            <p class="font-bold text-blue-600 text-center text-lg my-3">
+            <p class="font-bold text-brand-text text-center text-lg my-3">
                 {{ $email ?? 'your email address' }}
             </p>
             <p class="text-gray-600 text-sm">
@@ -55,7 +55,7 @@
                 <form method="POST" action="{{ route('verification.resend') }}" class="space-y-3">
                     @csrf
                     <input type="hidden" name="email" value="{{ $email ?? '' }}">
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-gray-900 font-semibold py-2 px-4 rounded-lg transition duration-200">
                         Resend Verification Email
                     </button>
                 </form>
@@ -72,7 +72,7 @@
         </div>
 
         <p class="text-gray-500 text-xs text-center mt-6">
-            Having trouble? <a href="/" class="text-blue-600 hover:underline">Contact support</a>
+            Having trouble? <a href="/" class="text-brand-text hover:underline">Contact support</a>
         </p>
     </div>
 </div>
