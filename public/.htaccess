@@ -23,6 +23,9 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
     
+    # Serve Android app downloads with the correct type so phones offer to install them
+    AddType application/vnd.android.package-archive .apk
+
     # Hide a specific file
 <Files .env>
     Order allow,deny

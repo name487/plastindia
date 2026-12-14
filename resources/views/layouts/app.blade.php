@@ -381,15 +381,46 @@
                     <p class="text-blue-600 font-medium">+91-9819715788</p>
                     <h4 class="text-black font-semibold mb-3">Download App</h4>
 
-                    <a href="{{ asset('storage/products/app-release.apk') }}" download class="block mb-3">
-                        <img src="{{ asset('storage/products/google-play.svg') }}" alt="Download APK" class="h-12">
-                    </a>
+                    @php
+                        $androidAppUrl = config('app.android_app_url') ?: asset('downloads/greenmedia-app.apk');
+                        $androidIsApk = str_ends_with(strtolower(parse_url($androidAppUrl, PHP_URL_PATH) ?? ''), '.apk');
+                        $iosAppUrl = config('app.ios_app_url');
+                    @endphp
 
-                    <br>
+                    <div class="space-y-3">
+                        {{-- Android --}}
+                        <a href="{{ $androidAppUrl }}" @if ($androidIsApk) download @else target="_blank" rel="noopener" @endif
+                            class="flex items-center gap-3 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors" style="max-width: 15rem;">
+                            <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23A11.4 11.4 0 0012 8.08c-1.79 0-3.47.39-4.91 1.07L5.22 5.92a.38.38 0 10-.66.38l1.84 3.18A10.78 10.78 0 001 18h22a10.78 10.78 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+                            </svg>
+                            <span class="flex flex-col">
+                                <span class="text-xs text-gray-400">{{ $androidIsApk ? 'Download APK for' : 'Get it on' }}</span>
+                                <span class="text-sm font-semibold">Android</span>
+                            </span>
+                        </a>
 
-                    <a href="{{ asset('storage/products/app-release.apk') }}" download>
-                        <img src="{{ asset('storage/products/app-store.svg') }}" alt="Download iOS App" class="h-12">
-                    </a>
+                        {{-- iOS --}}
+                        @if ($iosAppUrl)
+                            <a href="{{ $iosAppUrl }}" target="_blank" rel="noopener"
+                                class="flex items-center gap-3 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors" style="max-width: 15rem;">
+                        @else
+                            <span aria-disabled="true" title="The iOS app is coming soon"
+                                class="flex items-center gap-3 px-4 py-2 rounded-lg bg-gray-200 text-gray-500 border border-gray-300" style="max-width: 15rem; cursor: not-allowed;">
+                        @endif
+                            <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79a4.43 4.43 0 00-3.75 2.27c-1.6 2.77-.41 6.87 1.15 9.12.76 1.1 1.67 2.33 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.22.87-1.27 1.23-2.51 1.25-2.57-.03-.01-2.39-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.69-1.28z"/>
+                            </svg>
+                            <span class="flex flex-col">
+                                <span class="text-xs {{ $iosAppUrl ? 'text-gray-400' : 'text-gray-500' }}">{{ $iosAppUrl ? 'Download on the' : 'Coming soon on the' }}</span>
+                                <span class="text-sm font-semibold">App Store (iOS)</span>
+                            </span>
+                        @if ($iosAppUrl)
+                            </a>
+                        @else
+                            </span>
+                        @endif
+                    </div>
                 </div>
             </div>
 

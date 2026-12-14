@@ -16,6 +16,12 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
     'admin_email' => env('ADMIN_EMAIL', 'greenmediamail@gmail.com'),
 
+    // Mobile app links shown in the site footer.
+    // Android: defaults to the APK in public/downloads; set to a Play Store URL once published.
+    // iOS: leave empty to show "Coming soon"; set to the App Store URL once published.
+    'android_app_url' => env('ANDROID_APP_URL'),
+    'ios_app_url' => env('IOS_APP_URL'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
