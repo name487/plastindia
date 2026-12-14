@@ -32,14 +32,14 @@
 
             <!-- CTA Button -->
             <a href="{{ route('home') }}"
-               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition text-lg mb-3 block">
+               class="w-full bg-brand hover:bg-brand-dark text-gray-900 font-medium py-3 rounded-lg transition text-lg mb-3 block">
                 Start Shopping
             </a>
 
             <!-- Secondary Link -->
             <p class="text-center text-gray-600 text-sm">
                 Already want to check your orders?
-                <a href="{{ route('orders.index') }}" class="text-blue-600 hover:text-blue-800 font-medium">View Orders</a>
+                <a href="{{ route('orders.index') }}" class="text-brand-text hover:text-gray-900 font-medium">View Orders</a>
             </p>
         </div>
     </div>

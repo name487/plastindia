@@ -101,10 +101,10 @@
 
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-4">
-                <a href="{{ route('orders.show', $order) }}" class="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-center transition">
+                <a href="{{ route('orders.show', $order) }}" class="flex-1 px-6 py-3 bg-brand hover:bg-brand-dark text-gray-900 font-bold rounded-lg text-center transition">
                     View Order Details
                 </a>
-                <a href="{{ route('home') }}" class="flex-1 px-6 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold rounded-lg text-center transition">
+                <a href="{{ route('home') }}" class="flex-1 px-6 py-3 border-2 border-brand text-brand-text hover:bg-blue-50 font-bold rounded-lg text-center transition">
                     Continue Shopping
                 </a>
             </div>
@@ -112,7 +112,7 @@
             <!-- Support -->
             <div class="text-center mt-8 pt-6 border-t border-gray-200">
                 <p class="text-gray-600 text-sm">
-                    Need help? <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Contact us</a>
+                    Need help? <a href="#" class="text-brand-text hover:text-gray-900 font-medium">Contact us</a>
                 </p>
             </div>
         </div>

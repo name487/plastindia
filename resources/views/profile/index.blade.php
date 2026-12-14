@@ -39,7 +39,7 @@
             </div>
 
             <div class="flex gap-3 mt-8">
-                <a href="{{ route('profile.edit') }}" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-center font-semibold transition">
+                <a href="{{ route('profile.edit') }}" class="flex-1 px-4 py-2 bg-brand hover:bg-brand-dark text-gray-900 rounded-lg text-center font-semibold transition">
                     Edit Profile
                 </a>
                 <a href="{{ route('profile.change-password') }}" class="flex-1 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-center font-semibold transition">
